@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thirumalini P — Data Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0A0D;
+    --surface:#17151B;
+    --ink:#F5F2F6;
+    --ink-soft:#B7AFC0;
+    --ink-faint:#786F86;
+    --gold:#FF3D8A;
+    --green:#FF8FC0;
+    --grid:#2C2833;
+    --radius:2px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px;}
+
+  /* Cell reference tag — the signature label used throughout */
+  .cell-tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    font-weight:500;
+    color:var(--ink-faint);
+    display:inline-block;
+  }
+
+  /* Cards behave like spreadsheet cells: on hover, an Excel-style
+     active-cell border appears with a fill-handle square at the corner */
+  .cell{
+    position:relative;
+    background:var(--surface);
+    border:1px solid var(--grid);
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  .cell:hover{
+    border-color:var(--ink-faint);
+    box-shadow:0 1px 12px rgba(255,61,138,0.12);
+    z-index:2;
+  }
+
+  header.hero{padding:88px 0 56px;}
+  .kicker{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--green);
+    margin:0 0 18px;
+  }
+  h1{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:clamp(2.6rem, 6vw, 4.4rem);
+    line-height:1.02;
+    margin:0 0 14px;
+    letter-spacing:-.02em;
+  }
+  .role-line{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:clamp(1.05rem,2.4vw,1.4rem);
+    color:var(--ink-soft);
+    margin:0 0 30px;
+    font-weight:500;
+  }
+  .role-line span{color:var(--green);}
+
+  .contact-row{
+    display:flex;flex-wrap:wrap;gap:10px 22px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    margin-bottom:6px;
+  }
+  .contact-row a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid var(--grid);}
+  .contact-row a:hover{color:var(--green);border-color:var(--green);}
+
+  /* KPI strip */
+  .kpis{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    margin-top:44px;
+    border:1px solid var(--grid);
+  }
+  .kpi{
+    padding:20px 18px;
+    border-right:1px solid var(--grid);
+  }
+  .kpi:last-child{border-right:none;}
+  .kpi .num{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:2rem;
+    color:var(--gold);
+    line-height:1;
+  }
+  .kpi .label{
+    margin-top:8px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+    letter-spacing:.03em;
+  }
+
+  section{padding:64px 0;border-top:1px solid var(--grid);}
+  .section-head{display:flex;align-items:baseline;gap:16px;margin-bottom:32px;}
+  h2{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:1.5rem;
+    font-weight:600;
+    margin:0;
+    letter-spacing:-.01em;
+  }
+
+  p.lede{
+    max-width:66ch;
+    color:var(--ink-soft);
+    line-height:1.7;
+    font-size:1.02rem;
+  }
+
+  /* Skills */
+  .skill-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;background:var(--grid);border:1px solid var(--grid);}
+  .skill-group{background:var(--surface);padding:20px;}
+  .skill-group h3{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--green);
+    margin:0 0 12px;
+  }
+  .chip-row{display:flex;flex-wrap:wrap;gap:7px;}
+  .chip{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    background:var(--bg);
+    border:1px solid var(--grid);
+    padding:4px 9px;
+    color:var(--ink);
+  }
+
+  /* Projects */
+  .project{padding:26px 24px;margin-bottom:1px;}
+  .project-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;margin-bottom:10px;}
+  .project-title{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:1.2rem;
+    font-weight:600;
+  }
+  .project-tools{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    color:var(--green);
+    white-space:nowrap;
+  }
+  .project ul{margin:10px 0 0;padding-left:18px;color:var(--ink-soft);line-height:1.65;font-size:.96rem;}
+  .project ul li{margin-bottom:4px;}
+
+  /* Experience timeline */
+  .exp-row{
+    display:grid;
+    grid-template-columns:150px 1fr;
+    gap:20px;
+    padding:20px 24px;
+    margin-bottom:1px;
+  }
+  .exp-when{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--ink-faint);
+    padding-top:2px;
+  }
+  .exp-role{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.05rem;}
+  .exp-org{color:var(--ink-soft);font-size:.92rem;margin-top:2px;}
+  .exp-desc{color:var(--ink-soft);font-size:.94rem;margin-top:8px;line-height:1.6;}
+
+  /* Education */
+  .edu-row{padding:20px 24px;margin-bottom:1px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+  .edu-name{font-family:'Space Grotesk',sans-serif;font-weight:600;}
+  .edu-org{color:var(--ink-soft);font-size:.92rem;margin-top:3px;}
+  .edu-score{font-family:'IBM Plex Mono', monospace;font-size:.95rem;color:var(--gold);white-space:nowrap;}
+
+  /* Certifications */
+  .cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--grid);border:1px solid var(--grid);}
+  .cert{background:var(--surface);padding:16px 18px;font-size:.92rem;display:flex;align-items:center;gap:10px;}
+  .cert .dot{width:6px;height:6px;background:var(--green);flex-shrink:0;}
+
+  footer{padding:60px 0 90px;text-align:center;}
+  footer .kicker{justify-content:center;}
+  footer h2{font-size:1.7rem;}
+  .footer-links{margin-top:26px;display:flex;justify-content:center;gap:26px;flex-wrap:wrap;font-family:'IBM Plex Mono', monospace;font-size:13px;}
+  .footer-links a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:2px;}
+  .footer-links a:hover{color:var(--green);border-color:var(--green);}
+
+  @media (max-width:640px){
+    .kpis{grid-template-columns:repeat(2,1fr);}
+    .kpi:nth-child(2){border-right:none;}
+    .exp-row{grid-template-columns:1fr;gap:6px;}
+  }
+
+  /* ---------- Motion layer ---------- */
+  .progress-bar{
+    position:fixed; top:0; left:0; height:2px; width:0%;
+    background:var(--gold);
+    z-index:100;
+    transition:width .08s linear;
+  }
+
+  .hero-anim{opacity:0; transform:translateY(14px); animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards;}
+  .hero-anim.d1{animation-delay:.05s;}
+  .hero-anim.d2{animation-delay:.16s;}
+  .hero-anim.d3{animation-delay:.27s;}
+  .hero-anim.d4{animation-delay:.38s;}
+  .hero-anim.d5{animation-delay:.5s;}
+  @keyframes rise{to{opacity:1; transform:translateY(0);}}
+
+  .kpi .num{position:relative;}
+
+  .reveal{opacity:0; transform:translateY(22px); transition:opacity .6s cubic-bezier(.2,.7,.2,1), transform .6s cubic-bezier(.2,.7,.2,1);}
+  .reveal.in-view{opacity:1; transform:translateY(0);}
+  .reveal-stagger > *{opacity:0; transform:translateY(16px); transition:opacity .5s ease, transform .5s ease;}
+  .reveal-stagger.in-view > *{opacity:1; transform:translateY(0);}
+  .reveal-stagger.in-view > *:nth-child(1){transition-delay:.03s;}
+  .reveal-stagger.in-view > *:nth-child(2){transition-delay:.09s;}
+  .reveal-stagger.in-view > *:nth-child(3){transition-delay:.15s;}
+  .reveal-stagger.in-view > *:nth-child(4){transition-delay:.21s;}
+  .reveal-stagger.in-view > *:nth-child(5){transition-delay:.27s;}
+  .reveal-stagger.in-view > *:nth-child(6){transition-delay:.33s;}
+
+  .chip{transition:transform .15s ease, border-color .15s ease, color .15s ease;}
+  .chip:hover{transform:translateY(-2px); border-color:var(--ink-faint); color:var(--gold);}
+
+  .footer-links a{transition:transform .15s ease, color .15s ease, border-color .15s ease;}
+  .footer-links a:hover{transform:translateY(-2px);}
+
+  /* Ambient background orbs */
+  .bg-orb{position:fixed; border-radius:50%; filter:blur(100px); opacity:.28; pointer-events:none; z-index:0;}
+  .orb1{width:440px;height:440px;background:var(--gold);top:-140px;left:-120px;animation:float1 20s ease-in-out infinite;}
+  .orb2{width:380px;height:380px;background:var(--green);bottom:-160px;right:-100px;animation:float2 24s ease-in-out infinite;}
+  @keyframes float1{0%,100%{transform:translate(0,0);}50%{transform:translate(70px,90px);}}
+  @keyframes float2{0%,100%{transform:translate(0,0);}50%{transform:translate(-60px,-80px);}}
+  .wrap, .progress-bar, .ticker-wrap{position:relative; z-index:1;}
+
+  /* Cursor spotlight over hero */
+  header.hero{position:relative; overflow:hidden;}
+  header.hero::before{
+    content:"";
+    position:absolute; inset:-20%;
+    background:radial-gradient(420px circle at var(--x,50%) var(--y,0%), rgba(255,61,138,.16), transparent 65%);
+    pointer-events:none;
+  }
+
+  /* Letter-by-letter name reveal */
+  h1 .letter{display:inline-block; opacity:0; transform:translateY(18px) rotate(3deg); animation:letterIn .6s cubic-bezier(.2,.7,.2,1) forwards;}
+  @keyframes letterIn{to{opacity:1; transform:translateY(0) rotate(0);}}
+
+  /* Animated underline on section headings */
+  h2{position:relative; padding-bottom:9px;}
+  h2::after{content:""; position:absolute; left:0; bottom:0; height:2px; width:0; background:linear-gradient(90deg,var(--gold),var(--green)); transition:width .8s cubic-bezier(.2,.7,.2,1) .15s;}
+  .reveal.in-view h2::after{width:52px;}
+
+  /* KPI glow pulse once counted up */
+  .kpi .num.glow{animation:pulseGlow 2.6s ease-in-out infinite;}
+  @keyframes pulseGlow{0%,50%,100%{text-shadow:0 0 0 rgba(255,61,138,0);}25%{text-shadow:0 0 16px rgba(255,61,138,.6);}}
+
+  /* Rotating glow border + tilt on featured project cards */
+  .project{position:relative; overflow:hidden; transition:transform .25s ease;}
+  .project::before{
+    content:""; position:absolute; inset:0; padding:1px; border-radius:2px;
+    background:conic-gradient(from 0deg, var(--gold), transparent 28%, var(--green), transparent 70%, var(--gold));
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor; mask-composite:exclude;
+    opacity:0; transition:opacity .35s ease;
+    animation:spin 5s linear infinite;
+    pointer-events:none;
+  }
+  .project:hover::before{opacity:1;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  /* Skill ticker strip */
+  .ticker-wrap{overflow:hidden; border-top:1px solid var(--grid); border-bottom:1px solid var(--grid); background:var(--surface);}
+  .ticker{display:flex; width:max-content; gap:44px; padding:14px 0; animation:tickerScroll 24s linear infinite;}
+  .ticker span{font-family:'IBM Plex Mono', monospace; font-size:12.5px; letter-spacing:.05em; color:var(--ink-soft); white-space:nowrap;}
+  .ticker span b{color:var(--gold); font-weight:600;}
+  @keyframes tickerScroll{from{transform:translateX(0);} to{transform:translateX(-50%);}}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001s !important; transition-duration:.001s !important;}
+    .reveal, .reveal-stagger > *{opacity:1 !important; transform:none !important;}
+    h1 .letter{opacity:1 !important; transform:none !important;}
+    .project{transform:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-orb orb1"></div>
+<div class="bg-orb orb2"></div>
+<div class="progress-bar" id="progressBar"></div>
+
+<div class="wrap">
+
+  <header class="hero">
+    <p class="kicker hero-anim d1">Portfolio</p>
+    <h1 id="heroName">Thirumalini P</h1>
+    <p class="role-line hero-anim d3">B.Tech Information Technology &nbsp;·&nbsp; <span>Data Analyst</span></p>
+
+    <div class="contact-row hero-anim d4">
+      <span>Tiruvannamalai, Tamil Nadu</span>
+      <a href="mailto:thiruupugazh@gmail.com">thiruupugazh@gmail.com</a>
+      <a href="tel:+916383326226">+91 6383326226</a>
+      <a href="https://linkedin.com/in/thirumalini-p-613325341" target="_blank" rel="noopener">linkedin.com/in/thirumalini-p</a>
+      <a href="https://github.com/thiruupugazh-code" target="_blank" rel="noopener">github.com/thiruupugazh-code</a>
+    </div>
+
+    <div class="kpis hero-anim d5">
+      <div class="kpi"><div class="num" data-target="9.0" data-decimals="1">0.0</div><div class="label">CGPA / 10</div></div>
+      <div class="kpi"><div class="num" data-target="4">0</div><div class="label">Internships</div></div>
+      <div class="kpi"><div class="num" data-target="2">0</div><div class="label">Flagship Projects</div></div>
+      <div class="kpi"><div class="num" data-target="6">0</div><div class="label">Certifications</div></div>
+    </div>
+  </header>
+
+  </div>
+  <div class="ticker-wrap">
+    <div class="ticker" id="tickerTrack">
+      <span><b>Excel</b> · SQL · <b>Power BI</b> · Tableau · Python · Pandas · NumPy · Data Cleaning · Data Viz · Web Scraping · <b>Figma</b> · Adobe XD</span>
+      <span><b>Excel</b> · SQL · <b>Power BI</b> · Tableau · Python · Pandas · NumPy · Data Cleaning · Data Viz · Web Scraping · <b>Figma</b> · Adobe XD</span>
+    </div>
+  </div>
+  <div class="wrap">
+
+  <section id="summary" class="reveal">
+    <div class="section-head"><span class="cell-tag">01</span><h2>Professional Summary</h2></div>
+    <p class="lede">B.Tech Information Technology student with a 9.0 CGPA and hands-on experience in data analytics, data visualization, web scraping and UI/UX. Skilled in MS Excel, SQL, Power BI, Tableau and Python — comfortable cleaning and analyzing datasets, building dashboards and extracting insights that hold up under scrutiny. Looking for an entry-level Data Analyst role to put that toolkit to work.</p>
+  </section>
+
+  <section id="skills" class="reveal">
+    <div class="section-head"><span class="cell-tag">02</span><h2>Technical Skills</h2></div>
+    <div class="skill-groups reveal-stagger">
+      <div class="skill-group">
+        <h3>Data Analytics</h3>
+        <div class="chip-row">
+          <span class="chip">MS Excel</span><span class="chip">SQL</span><span class="chip">Power BI</span><span class="chip">Tableau</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Programming</h3>
+        <div class="chip-row">
+          <span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">NumPy</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Data &amp; Web</h3>
+        <div class="chip-row">
+          <span class="chip">Data Cleaning</span><span class="chip">Data Viz</span><span class="chip">Web Scraping</span><span class="chip">Requests</span><span class="chip">BeautifulSoup</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Design</h3>
+        <div class="chip-row">
+          <span class="chip">Figma</span><span class="chip">Adobe XD</span><span class="chip">Sketch</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="reveal">
+    <div class="section-head"><span class="cell-tag">03</span><h2>Projects</h2></div>
+    <div class="reveal-stagger" style="border:1px solid var(--grid);">
+
+      <div class="project cell">
+        <div class="project-head">
+          <div class="project-title">E-Commerce Sales &amp; Profit Analysis Dashboard</div>
+          <div class="project-tools">Excel · SQL · Power BI</div>
+        </div>
+        <ul>
+          <li>Analyzed sales, profit, quantity, category, region and state-level performance across a structured e-commerce dataset.</li>
+          <li>Cleaned and transformed the data, wrote analytical SQL queries, and built an interactive Power BI dashboard with KPIs, trends, charts and slicers.</li>
+          <li>Identified high-performing categories and regions, turning the patterns into business-focused recommendations.</li>
+        </ul>
+      </div>
+
+      <div class="project cell">
+        <div class="project-head">
+          <div class="project-title">Web Scraping &amp; Books Data Analysis</div>
+          <div class="project-tools">Python · Requests · BeautifulSoup · Pandas</div>
+        </div>
+        <ul>
+          <li>Collected book listing data from a web source using Python Requests and BeautifulSoup.</li>
+          <li>Extracted and structured title, price and rating fields, then processed the dataset with Pandas.</li>
+          <li>Exported a cleaned dataset to CSV, ready for further analysis and reporting.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="experience" class="reveal">
+    <div class="section-head"><span class="cell-tag">04</span><h2>Internship Experience</h2></div>
+    <div class="reveal-stagger" style="border:1px solid var(--grid);">
+
+      <div class="exp-row cell">
+        <div class="exp-when">Jun 2026 – Jul 2026</div>
+        <div>
+          <div class="exp-role">Data Analytics Intern</div>
+          <div class="exp-org">CodeAlpha</div>
+          <div class="exp-desc">Worked on data preparation, analysis and visualization using Python and data analytics tools.</div>
+        </div>
+      </div>
+
+      <div class="exp-row cell">
+        <div class="exp-when">Jul 2026 – Aug 2026</div>
+        <div>
+          <div class="exp-role">UI/UX Intern</div>
+          <div class="exp-org">CodeAlpha</div>
+          <div class="exp-desc">Designed wireframes and high-fidelity interfaces in Figma, focused on usability, layout and visual consistency.</div>
+        </div>
+      </div>
+
+      <div class="exp-row cell">
+        <div class="exp-when">2025</div>
+        <div>
+          <div class="exp-role">DSA Intern</div>
+          <div class="exp-org">Kaashiv Infotech</div>
+          <div class="exp-desc">Worked through programming, data structures and algorithms concepts via internship assignments.</div>
+        </div>
+      </div>
+
+      <div class="exp-row cell">
+        <div class="exp-when">2025</div>
+        <div>
+          <div class="exp-role">Digital Marketing Intern</div>
+          <div class="exp-org">Kaashiv Infotech</div>
+          <div class="exp-desc">Completed practical digital marketing tasks spanning online content and campaign-related activities.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="education" class="reveal">
+    <div class="section-head"><span class="cell-tag">05</span><h2>Education</h2></div>
+    <div class="reveal-stagger" style="border:1px solid var(--grid);">
+      <div class="edu-row cell">
+        <div><div class="edu-name">B.Tech, Information Technology</div><div class="edu-org">Adhiparasakthi College of Engineering, Kalavai · Anna University · 2023–2027</div></div>
+        <div class="edu-score">CGPA 9.0</div>
+      </div>
+      <div class="edu-row cell">
+        <div><div class="edu-name">HSC</div><div class="edu-org">Vidya Vikas Matric Higher Secondary School · 2021–2023</div></div>
+        <div class="edu-score">82%</div>
+      </div>
+      <div class="edu-row cell">
+        <div><div class="edu-name">SSLC</div><div class="edu-org">Vidya Vikas Matric Higher Secondary School · 2020–2021</div></div>
+        <div class="edu-score">95%</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications" class="reveal">
+    <div class="section-head"><span class="cell-tag">06</span><h2>Certifications</h2></div>
+    <div class="cert-grid reveal-stagger">
+      <div class="cert cell"><span class="dot"></span>NIELIT — Data Analysis Associate</div>
+      <div class="cert cell"><span class="dot"></span>Cisco Networking Academy — Python Essentials 1</div>
+      <div class="cert cell"><span class="dot"></span>Cisco Networking Academy — Python Essentials 2</div>
+      <div class="cert cell"><span class="dot"></span>NPTEL — Introduction to Graphic Design</div>
+      <div class="cert cell"><span class="dot"></span>Entrepreneurship Foundation for DeepTech Startups</div>
+      <div class="cert cell"><span class="dot"></span>Diploma in Python — BSS Computer Education</div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="kicker">Contact</p>
+    <h2>Open to entry-level Data Analyst roles</h2>
+    <div class="footer-links">
+      <a href="mailto:thiruupugazh@gmail.com">Email</a>
+      <a href="tel:+916383326226">Call</a>
+      <a href="https://linkedin.com/in/thirumalini-p-613325341" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/thiruupugazh-code" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  // Split hero name into animated letters
+  const heroName = document.getElementById('heroName');
+  const text = heroName.textContent;
+  heroName.innerHTML = '';
+  [...text].forEach((ch, i) => {
+    const span = document.createElement('span');
+    span.className = 'letter';
+    span.style.animationDelay = (0.15 + i * 0.035) + 's';
+    span.textContent = ch === ' ' ? '\u00A0' : ch;
+    heroName.appendChild(span);
+  });
+
+  // Cursor spotlight over hero
+  const hero = document.querySelector('header.hero');
+  hero.addEventListener('mousemove', (e) => {
+    const r = hero.getBoundingClientRect();
+    hero.style.setProperty('--x', ((e.clientX - r.left) / r.width) * 100 + '%');
+    hero.style.setProperty('--y', ((e.clientY - r.top) / r.height) * 100 + '%');
+  });
+
+  // Scroll progress bar
+  const progressBar = document.getElementById('progressBar');
+  function updateProgress(){
+    const h = document.documentElement;
+    const scrolled = h.scrollTop;
+    const max = h.scrollHeight - h.clientHeight;
+    progressBar.style.width = (max > 0 ? (scrolled / max) * 100 : 0) + '%';
+  }
+  document.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  // Scroll-triggered reveals
+  const revealEls = document.querySelectorAll('.reveal, .reveal-stagger');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => io.observe(el));
+
+  // KPI count-up, then a soft glow pulse
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.kpi .num').forEach(el => {
+    const target = parseFloat(el.dataset.target);
+    const decimals = parseInt(el.dataset.decimals || '0', 10);
+    if (prefersReduced) { el.textContent = target.toFixed(decimals); el.classList.add('glow'); return; }
+    const duration = 1100;
+    const start = performance.now() + 500;
+    function tick(now){
+      const elapsed = now - start;
+      if (elapsed < 0) { requestAnimationFrame(tick); return; }
+      const t = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = (target * eased).toFixed(decimals);
+      if (t < 1) { requestAnimationFrame(tick); }
+      else { el.classList.add('glow'); }
+    }
+    requestAnimationFrame(tick);
+  });
+
+  // Subtle tilt on project cards
+  document.querySelectorAll('.project').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = `perspective(700px) rotateX(${(-py * 4).toFixed(2)}deg) rotateY(${(px * 4).toFixed(2)}deg)`;
+    });
+    card.addEventListener('mouseleave', () => { card.style.transform = 'none'; });
+  });
+</script>
+
+</body>
+</html>
